@@ -3,8 +3,9 @@
 	<head>
 		<title>Shehmeer Jiwani</title>
 		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 		<link rel="stylesheet" href="assets/css/main.css"/>
-		<link href='https://fonts.googleapis.com/css?family=Oswald:300,400' rel='stylesheet' type='text/css'>
+		<link href="https://fonts.googleapis.com/css?family=Oswald:300,400&amp;display=swap" rel="stylesheet" type="text/css">
 		<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.5.0/css/font-awesome.min.css">
 		<script src="https://cdnjs.cloudflare.com/ajax/libs/trianglify/0.4.0/trianglify.min.js"></script>
 		<meta property="og:site_name" content="Shehmeer Jiwani">
@@ -16,8 +17,8 @@
 	<body>
 		<header id="header">
 			<!-- Photo creds go to my good friends @ Chromalogue Studios! instagram.com/chromalogue_studios -->
-			<img class="headshot" src="assets/images/profile.jpg"/>
-			<h1 align="center" class="tagline">atlanta software engineer, producer, rap aficionado.</h1>
+			<img class="headshot" src="assets/images/profile.jpg" width="300" height="300" alt="Shehmeer Jiwani"/>
+			<h1 class="tagline">atlanta software engineer, producer, rap aficionado.</h1>
 		</header>
 		<div class="content">
 			<div class="formatted-content">
@@ -30,11 +31,11 @@
 					<a class="email" href="mailto:i.am@shehmeer.com"><i class="fa fa-envelope-o fa-2x"></i></a>
 				</p>
 				<p>B.S. Computer Science (Intelligence + Information Internetworks) @ <a class="gatech" href="http://gatech.edu">Georgia Tech</a> (2016)</p>
-				<p>Currently:</a></p>
+				<p>Currently:</p>
 				<ul class="currently">
 					<li>Senior Software Engineer @ <a href="https://prizepicks.com">PrizePicks</a> (since January 2024)</li>
 				</ul>
-				<p>Work:</a></p>
+				<p>Work:</p>
 				<ul class="work">
 					<li>Senior Software Engineer @ <a href="https://dynaboard.com">Dynaboard</a> (acquired by Figma) (April 2022 - October 2023)</li>
 					<li>Advanced Software Engineer @ <a href="https://honeywell.com">Honeywell</a> (January 2021 - March 2022)</li>
@@ -45,37 +46,59 @@
 					<li>Software Engineering Intern @ <a href="http://rigor.com">Rigor</a> (acquired by Splunk) (May - August 2014)</li>
 					<li>Programmer/Analyst Intern @ <a href="http://boeing.com">Boeing</a> (May - August 2013)</li>
 				</ul>
-				<p>Other projects:</a></p>
+				<p>Other projects:</p>
 				<ul class="projects">
 					<li>Co-Founder @ EQIP, the new plugin distribution platform for music producers (2014-2019)</li>
 					<li><a href="http://devpost.com/software/dossier">Dossier</a>, a facial recognition engine for Google Glass</li>
 					<li><a href="http://github.com/dragonai/dashing_widgets">Open-source widgets</a> for Dashing, the Sinatra-based dashboard framework</li>
 					<li><a href="https://github.com/dragonai/bangerbot">BangerBot</a> for Slack</li>
 				</ul>
-				<p>Initiatives:</a></p>
+				<p>Initiatives:</p>
 				<ul class="initiatives">
-					<li>Co-Founder and Director @ <a href="http://hack.gt">HackGT</a>, Georgia Tech's official national hackathon (2014 & 2015)</li>
+					<li>Co-Founder and Director @ <a href="http://hack.gt">HackGT</a>, Georgia Tech's official national hackathon (2014 &amp; 2015)</li>
 					<li>Co-Director @ <a href="http://startup.exchange">Startup Exchange</a>, GT's central entrepreneurship hub (2014 - 2016)</li>
 					<li>Co-Founder @ <a href="http://facebook.com/BuzzBeats">BuzzBeats</a>, GT's premier beatboxing crew (2012 - 2016)</li>
 				</ul>
-				<p>Press:</a></p>
+				<p>Press:</p>
 				<ul class="projects">
 					<li>The Yo hack <a href="http://techcrunch.com/2014/06/20/yo-app-allegedly-hacked-by-college-students">(TechCrunch link)</a></li>
 					<li>Andreessen Horowitz - Y Combinator acquisition hoax <a href="http://techcrunch.com/2014/06/05/no-a16z-didnt-buy-y-combinator-for-266-billion">(TechCrunch link)</a> <a href="http://imgur.com/xYJMpTf">(Hoax screenshot)</a></li>
 					<li>Hypepotamus profile <a href="http://www.hypepotamus.com/people/beatboxer-yo-app-eqip/">(Hypepotamus link)</a></li>
-					<li>2015 InVenture Prize finals <a href="https://inventureprize.gatech.edu/competition/2015">(Teams homepage)</a> <a href="https://www.youtube.com/watch?v=0GCR-TH7Op4&t=5m6s">(Finals footage)</a></li>
+					<li>2015 InVenture Prize finals <a href="https://inventureprize.gatech.edu/competition/2015">(Teams homepage)</a> <a href="https://www.youtube.com/watch?v=0GCR-TH7Op4&amp;t=5m6s">(Finals footage)</a></li>
 				</ul>
 			</div>
 		</div>
 		<footer>
 		<script>
-			var pattern = Trianglify({
-				width: window.innerWidth,
-				height: document.documentElement.scrollHeight,
-				x_colors: ['#C7E9B4', '#7FCDBB', '#41B6C4', '#1D91C0', '#225EA8', '#253494', '#081D58'],
-				y_colors: 'match_x'
-			});
-			document.body.style.background = 'url(' + pattern.canvas().toDataURL() + ')';
+			function paintBackground() {
+				if (!window.Trianglify) return;
+				var pattern = Trianglify({
+					width: window.innerWidth,
+					height: Math.max(document.documentElement.scrollHeight, window.innerHeight),
+					x_colors: ['#C7E9B4', '#7FCDBB', '#41B6C4', '#1D91C0', '#225EA8', '#253494', '#081D58'],
+					y_colors: 'match_x'
+				});
+				document.body.style.backgroundImage = 'url(' + pattern.canvas().toDataURL() + ')';
+			}
+
+			var resizeTimer;
+			function schedulePaint() {
+				clearTimeout(resizeTimer);
+				resizeTimer = setTimeout(paintBackground, 150);
+			}
+
+			function start() {
+				paintBackground();
+				window.addEventListener('resize', schedulePaint);
+				window.addEventListener('orientationchange', schedulePaint);
+			}
+
+			if (document.fonts && document.fonts.ready) {
+				document.fonts.ready.then(start).catch(start);
+			} else {
+				window.addEventListener('load', start);
+			}
+			window.addEventListener('load', paintBackground);
 		</script>
 		</footer>
 	</body>
